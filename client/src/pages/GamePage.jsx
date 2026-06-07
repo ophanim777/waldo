@@ -22,6 +22,8 @@ const imageRef = useRef();
 
     const [gameId, setGameId] = useState(null);
 
+    const totalCharacters = 3;
+
     useEffect(() => {
   const startGame = async () => {
     try {
