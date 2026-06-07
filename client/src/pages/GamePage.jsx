@@ -159,3 +159,22 @@ const finishGame = async () => {
     response.data.time
   );
 };
+
+const saveScore =
+  async () => {
+
+    await api.post(
+      "/scores",
+      {
+        playerName,
+        time: finalTime,
+        imageId: 1
+      }
+    );
+
+    alert(
+      "Score berhasil disimpan"
+    );
+
+    window.location.reload();
+};
