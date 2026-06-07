@@ -20,6 +20,10 @@ const imageRef = useRef();
   const [running] =
     useState(true);
 
+    const [playerName,
+  setPlayerName] =
+  useState("");
+
     const [gameId, setGameId] = useState(null);
 
     const totalCharacters = 3;
