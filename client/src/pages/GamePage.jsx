@@ -178,3 +178,51 @@ const saveScore =
 
     window.location.reload();
 };
+
+return (
+  <div>
+
+    <Timer running={running} />
+
+    <img
+      ref={imageRef}
+      src="/images/waldo.jpg"
+      alt="Waldo"
+      onClick={handleImageClick}
+    />
+
+    {menu && (
+      <TargetBox
+        x={menu.pixelX}
+        y={menu.pixelY}
+        onSelect={
+          handleCharacterSelect
+        }
+      />
+    )}
+
+    {foundCharacters.map(
+      (character) => (
+        <Marker
+          key={character.id}
+          x={character.x}
+          y={character.y}
+          name={character.name}
+        />
+      )
+    )}
+
+    {finished && (
+      <div>
+        Selesai!
+
+        Waktu:
+        {" "}
+        {finalTime}
+        {" "}
+        detik
+      </div>
+    )}
+
+  </div>
+);
