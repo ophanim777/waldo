@@ -57,3 +57,57 @@ exports.validateCharacter = async (req, res) => {
    });
  }
 };
+
+exports.finishGame = async (req, res) => {
+
+  try {
+
+    const { gameId } = req.body;
+
+    const game =
+      await prisma.game.findUnique({
+        where: {
+          id: gameId
+        }
+      });
+
+    if (!game) {
+      return res.status(404).json({
+        message: "Game not found"
+      });
+    }
+
+    const completedAt = new Date();
+
+    const updatedGame =
+      await prisma.game.update({
+        where: {
+          id: gameId
+        },
+        data: {
+          completed: true,
+          completedAt
+        }
+      });
+
+    const time =
+      Math.floor(
+        (
+          completedAt -
+          game.startedAt
+        ) / 1000
+      );
+
+    res.json({
+      game: updatedGame,
+      time
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      error: error.message
+    });
+
+  }
+};
