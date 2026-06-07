@@ -153,24 +153,29 @@ const [finalTime, setFinalTime] =
   };
 
 const finishGame = async () => {
+  try {
 
-  const response =
-    await api.post(
-      "/game/finish",
-      {
-        gameId
-      }
+    const response =
+      await api.post(
+        "/game/finish",
+        {
+          gameId
+        }
+      );
+
+    setFinished(true);
+
+    setFinalTime(
+      response.data.time
     );
 
-  setFinished(true);
-
-  setFinalTime(
-    response.data.time
-  );
+  } catch (error) {
+    console.error(error);
+  }
 };
 
-const saveScore =
-  async () => {
+const saveScore = async () => {
+  try {
 
     await api.post(
       "/scores",
@@ -186,97 +191,102 @@ const saveScore =
     );
 
     window.location.reload();
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert(
+      "Gagal menyimpan score"
+    );
+
+  }
 };
 
 
-{
-  finished && (
-
-    <div className="modal">
-
-      <div className="modal-content">
-
-        <h2>
-          Game Finished
-        </h2>
-
-        <p>
-          Time: {finalTime}s
-        </p>
-
-        <input
-          type="text"
-          placeholder="Nama"
-          value={playerName}
-          onChange={(e) =>
-            setPlayerName(
-              e.target.value
-            )
-          }
-        />
-
-        <button
-          onClick={saveScore}
-        >
-          Save Score
-        </button>
-
-      </div>
-
-    </div>
-
-  )
-}
-
-
 return (
-  <div>
+  <div className="game-page">
 
     <Timer running={running} />
 
-    <img
-      ref={imageRef}
-      src="/images/waldo.jpg"
-      alt="Waldo"
-      onClick={handleImageClick}
-    />
+    <div className="game-container">
 
-    {menu && (
-      <TargetBox
-        x={menu.pixelX}
-        y={menu.pixelY}
-        onSelect={
-          handleCharacterSelect
-        }
+      <img
+        ref={imageRef}
+        src="/images/waldo.jpg"
+        alt="Waldo"
+        className="game-image"
+        onClick={handleImageClick}
       />
-    )}
 
-    {foundCharacters.map(
-      (character) => (
-        <Marker
-          key={character.id}
-          x={character.x}
-          y={character.y}
-          name={character.name}
+      {menu && (
+        <TargetBox
+          x={menu.pixelX}
+          y={menu.pixelY}
+          onSelect={
+            handleCharacterSelect
+          }
         />
-      )
-    )}
+      )}
+
+      {foundCharacters.map(
+        (character) => (
+          <Marker
+            key={character.id}
+            name={character.name}
+            x={character.x}
+            y={character.y}
+          />
+        )
+      )}
+
+    </div>
 
     {finished && (
-      <div>
-        Selesai!
 
-        Waktu:
-        {" "}
-        {finalTime}
-        {" "}
-        detik
+      <div className="modal">
+
+        <div className="modal-content">
+
+          <h2>
+            Game Finished!
+          </h2>
+
+          <p>
+            Waktu:
+            {" "}
+            {finalTime}
+            {" "}
+            detik
+          </p>
+
+          <input
+            type="text"
+            placeholder="Masukkan nama"
+            value={playerName}
+            onChange={(e) =>
+              setPlayerName(
+                e.target.value
+              )
+            }
+          />
+
+          <button
+            onClick={saveScore}
+          >
+            Simpan Score
+          </button>
+
+        </div>
+
       </div>
+
     )}
+
+    <Leaderboard />
 
   </div>
 );
-
 }
 
 export default GamePage;
