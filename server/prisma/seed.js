@@ -10,7 +10,7 @@ async function main() {
      }
    });
 
- /* dummy data
+
  await prisma.character.createMany({
    data: [
      {
@@ -35,7 +35,7 @@ async function main() {
      }
    ]
  });
-*/
+
  console.log("Seeding complete");
 }
 
