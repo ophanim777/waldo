@@ -178,6 +178,47 @@ const saveScore =
     window.location.reload();
 };
 
+
+{
+  finished && (
+
+    <div className="modal">
+
+      <div className="modal-content">
+
+        <h2>
+          Game Finished
+        </h2>
+
+        <p>
+          Time: {finalTime}s
+        </p>
+
+        <input
+          type="text"
+          placeholder="Nama"
+          value={playerName}
+          onChange={(e) =>
+            setPlayerName(
+              e.target.value
+            )
+          }
+        />
+
+        <button
+          onClick={saveScore}
+        >
+          Save Score
+        </button>
+
+      </div>
+
+    </div>
+
+  )
+}
+
+
 return (
   <div>
 
