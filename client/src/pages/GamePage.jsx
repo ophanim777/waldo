@@ -138,3 +138,20 @@ const [finalTime, setFinalTime] =
     }
   }
 };
+
+const finishGame = async () => {
+
+  const response =
+    await api.post(
+      "/game/finish",
+      {
+        gameId
+      }
+    );
+
+  setFinished(true);
+
+  setFinalTime(
+    response.data.time
+  );
+};
