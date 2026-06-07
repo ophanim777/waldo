@@ -9,4 +9,6 @@ router.post("/start", startGame);
 
 router.post("/validate", validateCharacter);
 
+router.post("/finish", finishGame);
+
 module.exports = router;
