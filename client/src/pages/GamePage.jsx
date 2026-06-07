@@ -46,3 +46,91 @@ const imageRef = useRef();
       percentY
     });
   };
+
+
+
+  const handleCharacterSelect =
+    async (characterName) => {
+
+      try {
+
+        const response =
+          await api.post(
+            "/game/validate",
+            {
+              characterName,
+              x: menu.percentX,
+              y: menu.percentY
+            }
+          );
+
+        if (response.data.success) {
+
+          const character =
+            response.data.character;
+
+          setFoundCharacters(prev => [
+            ...prev,
+            character
+          ]);
+
+          alert(
+            `${character.name} ditemukan!`
+          );
+
+        } else {
+
+          alert("Salah lokasi");
+
+        }
+
+        setMenu(null);
+
+      } catch (error) {
+
+        console.error(error);
+
+      }
+    };
+
+  return (
+    <div>
+
+      <Timer running={running} />
+
+      <div className="game-container">
+
+        <img
+          ref={imageRef}
+          src="/waldo.jpg"
+          alt="waldo"
+          className="game-image"
+          onClick={handleImageClick}
+        />
+
+        {menu && (
+          <TargetBox
+            x={menu.pixelX}
+            y={menu.pixelY}
+            onSelect={
+              handleCharacterSelect
+            }
+          />
+        )}
+
+        {foundCharacters.map(char => (
+          <Marker
+            key={char.id}
+            name={char.name}
+            x={char.x}
+            y={char.y}
+          />
+        ))}
+
+      </div>
+
+    </div>
+  );
+
+
+export default GamePage;
