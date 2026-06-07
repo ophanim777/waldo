@@ -2,7 +2,8 @@ const router = require("express").Router();
 
 const {
  startGame,
- validateCharacter
+ validateCharacter,
+ finishGame
 } = require("../controllers/gameController");
 
 router.post("/start", startGame);
