@@ -140,8 +140,7 @@ const [finalTime, setFinalTime] =
       );
 
     }
-  }
-};
+  };
 
 const finishGame = async () => {
 
@@ -226,3 +225,7 @@ return (
 
   </div>
 );
+
+}
+
+export default GamePage;
