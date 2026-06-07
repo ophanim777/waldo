@@ -21,3 +21,28 @@ const imageRef = useRef();
 
   const [running] =
     useState(true);
+
+     const handleImageClick = (e) => {
+
+    const rect =
+      imageRef.current.getBoundingClientRect();
+
+    const clickX =
+      e.clientX - rect.left;
+
+    const clickY =
+      e.clientY - rect.top;
+
+    const percentX =
+      (clickX / rect.width) * 100;
+
+    const percentY =
+      (clickY / rect.height) * 100;
+
+    setMenu({
+      pixelX: clickX,
+      pixelY: clickY,
+      percentX,
+      percentY
+    });
+  };
