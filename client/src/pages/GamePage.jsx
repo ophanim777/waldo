@@ -104,19 +104,28 @@ const [finalTime, setFinalTime] =
 
         setFoundCharacters(prev => {
 
-          const updated = [
-            ...prev,
-            character
-          ];
+  const alreadyFound =
+    prev.some(
+      c => c.id === character.id
+    );
 
-          if (
-            updated.length === totalCharacters
-          ) {
-            finishGame();
-          }
+  if (alreadyFound) {
+    return prev;
+  }
 
-          return updated;
-        });
+  const updated = [
+    ...prev,
+    character
+  ];
+
+  if (
+    updated.length === totalCharacters
+  ) {
+    finishGame();
+  }
+
+  return updated;
+});
 
         alert(
           `${character.name} ditemukan!`
