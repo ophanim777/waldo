@@ -10,6 +10,7 @@ import Marker from "../components/Marker";
 import Timer from "../components/Timer";
 
 
+function GamePage() {
 const imageRef = useRef();
 
   const [menu, setMenu] =
@@ -131,6 +132,6 @@ const imageRef = useRef();
 
     </div>
   );
-
+}
 
 export default GamePage;
