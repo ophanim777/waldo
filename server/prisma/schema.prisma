@@ -36,13 +36,15 @@ model Character {
 }
 
 model Game {
- id            Int @id @default(autoincrement())
+  id            Int @id @default(autoincrement())
 
- startedAt     DateTime @default(now())
+  startedAt     DateTime @default(now())
 
- completedAt   DateTime?
+  completedAt   DateTime?
 
- createdAt     DateTime @default(now())
+  completed     Boolean @default(false)
+
+  createdAt     DateTime @default(now())
 }
 
 model Score {
