@@ -1,7 +1,4 @@
-import {
-  useState,
-  useRef
-} from "react";
+import {useState, useRef, useEffect } from "react";
 
 import api from "../api/api";
 
@@ -22,6 +19,28 @@ const imageRef = useRef();
 
   const [running] =
     useState(true);
+
+    const [gameId, setGameId] = useState(null);
+
+    useEffect(() => {
+  const startGame = async () => {
+    try {
+      const response =
+        await api.post("/game/start");
+
+      setGameId(response.data.id);
+
+      console.log(
+        "Game dimulai:",
+        response.data.id
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  startGame();
+}, []);
 
      const handleImageClick = (e) => {
 
