@@ -77,88 +77,64 @@ const [finalTime, setFinalTime] =
 
 
 
-  const handleCharacterSelect =
-    async (characterName) => {
+ const handleCharacterSelect =
+  async (characterName) => {
 
-      try {
+    try {
 
-        const response =
-          await api.post(
-            "/game/validate",
-            {
-              characterName,
-              x: menu.percentX,
-              y: menu.percentY
-            }
-          );
+      const response =
+        await api.post(
+          "/game/validate",
+          {
+            characterName,
+            x: menu.percentX,
+            y: menu.percentY
+          }
+        );
 
-        if (response.data.success) {
+      if (response.data.success) {
 
-          const character =
-            response.data.character;
+        const character =
+          response.data.character;
 
-          setFoundCharacters(prev => [
+        setFoundCharacters(prev => {
+
+          const updated = [
             ...prev,
             character
-          ]);
+          ];
 
-          alert(
-            `${character.name} ditemukan!`
-          );
+          if (
+            updated.length === totalCharacters
+          ) {
+            finishGame();
+          }
 
-        } else {
+          return updated;
+        });
 
-          alert("Salah lokasi");
+        alert(
+          `${character.name} ditemukan!`
+        );
 
-        }
+      } else {
 
-        setMenu(null);
-
-      } catch (error) {
-
-        console.error(error);
+        alert(
+          "Salah lokasi!"
+        );
 
       }
-    };
 
-  return (
-    <div>
+      setMenu(null);
 
-      <Timer running={running} />
+    } catch (error) {
 
-      <div className="game-container">
+      console.error(error);
 
-        <img
-          ref={imageRef}
-          src="/waldo.jpg"
-          alt="waldo"
-          className="game-image"
-          onClick={handleImageClick}
-        />
+      alert(
+        "Terjadi kesalahan saat validasi karakter"
+      );
 
-        {menu && (
-          <TargetBox
-            x={menu.pixelX}
-            y={menu.pixelY}
-            onSelect={
-              handleCharacterSelect
-            }
-          />
-        )}
-
-        {foundCharacters.map(char => (
-          <Marker
-            key={char.id}
-            name={char.name}
-            x={char.x}
-            y={char.y}
-          />
-        ))}
-
-      </div>
-
-    </div>
-  );
-}
-
-export default GamePage;
+    }
+  }
+};
